@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" fill="none">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <linearGradient id="platformTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <linearGradient id="platformLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <linearGradient id="platformRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <linearGradient id="glassWallLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <linearGradient id="glassWallRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <linearGradient id="poolWater" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="interiorWarmth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="glowPurple" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient Light Orbs / Background Halo -->
+  <circle cx="400" cy="350" r="280" fill="url(#skyGrad)"/>
+  <ellipse cx="400" cy="610" rx="260" ry="50" fill="#38bdf8" fill-opacity="0.18" filter="url(#glowCyan)"/>
+  <ellipse cx="400" cy="610" rx="190" ry="32" fill="#2563eb" fill-opacity="0.2" filter="url(#glowPurple)"/>
+
+  <!-- Holographic Orbital Rings -->
+  <g opacity="0.65">
+    <ellipse cx="400" cy="450" rx="340" ry="90" stroke="url(#neonCyan)" stroke-width="1.5" stroke-dasharray="10 15" stroke-opacity="0.5"/>
+    <ellipse cx="400" cy="330" rx="310" ry="80" stroke="#3b82f6" stroke-width="1" stroke-dasharray="6 8" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- FLOATING BASE PLATFORM -->
+  <g id="floating-island">
+    <!-- Platform Top Face (Isometric rhombus) -->
+    <path d="M400 370 L650 490 L400 610 L150 490 Z" fill="url(#platformTop)" stroke="url(#neonCyan)" stroke-width="1.5" stroke-opacity="0.5"/>
+    
+    <!-- Platform Left Extrusion -->
+    <path d="M150 490 L400 610 L400 645 L150 525 Z" fill="url(#platformLeft)"/>
+    <!-- Platform Right Extrusion -->
+    <path d="M400 610 L650 490 L650 525 L400 645 Z" fill="url(#platformRight)"/>
+    <!-- Platform Bottom Edge Neon Accent -->
+    <path d="M150 525 L400 645 L650 525" stroke="#2563eb" stroke-width="3" fill="none" filter="url(#softGlow)"/>
+
+    <!-- Tech Grid Lines on Platform -->
+    <g opacity="0.25" stroke="#38bdf8" stroke-width="1">
+      <path d="M230 452 L480 572"/>
+      <path d="M310 414 L560 534"/>
+      <path d="M270 548 L520 428"/>
+      <path d="M190 510 L440 390"/>
+    </g>
+
+    <!-- Infinity Pool with Neon Edge -->
+    <g id="infinity-pool">
+      <path d="M190 472 L310 414 L370 442 L250 500 Z" fill="url(#poolWater)"/>
+      <path d="M190 472 L250 500 L370 442" stroke="#38bdf8" stroke-width="2.5" fill="none" filter="url(#glowCyan)"/>
+      <!-- Water ripple lines -->
+      <path d="M220 470 L280 440" stroke="#ffffff" stroke-width="1" stroke-opacity="0.5"/>
+      <path d="M245 482 L305 452" stroke="#ffffff" stroke-width="1" stroke-opacity="0.4"/>
+      <path d="M270 494 L330 464" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3"/>
+    </g>
+
+    <!-- Pathway to House -->
+    <path d="M350 510 L390 490 L440 515 L400 535 Z" fill="#334155" opacity="0.8"/>
+    <path d="M370 520 L400 505 L430 520 L400 535 Z" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- LOWER LEVEL OF VILLA -->
+  <g id="ground-floor">
+    <!-- Ground Floor Base Walls -->
+    <!-- Left wall -->
+    <path d="M320 460 L450 395 L450 490 L320 555 Z" fill="url(#glassWallLeft)" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.3"/>
+    <!-- Right wall -->
+    <path d="M450 395 L560 450 L560 545 L450 490 Z" fill="url(#glassWallRight)" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.3"/>
+
+    <!-- Warm glowing interior room behind glass -->
+    <path d="M340 465 L435 418 L435 480 L340 527 Z" fill="url(#interiorWarmth)" opacity="0.35"/>
+    <circle cx="390" cy="460" r="14" fill="#fef08a" opacity="0.6" filter="url(#softGlow)"/>
+
+    <!-- Architectural Pillars / Frames -->
+    <path d="M380 430 L380 525" stroke="#475569" stroke-width="2"/>
+    <path d="M415 412 L415 507" stroke="#475569" stroke-width="2"/>
+    <path d="M500 420 L500 515" stroke="#475569" stroke-width="2"/>
+
+    <!-- Sleek Neon Base Trim -->
+    <path d="M320 555 L450 490 L560 545" stroke="url(#neonCyan)" stroke-width="2.5" fill="none" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- CANTILEVERED UPPER SUITE (Floating 2nd Floor) -->
+  <g id="upper-floor">
+    <!-- Upper Floor Bottom Slab (Cantilevered over ground floor) -->
+    <path d="M280 370 L480 270 L590 325 L390 425 Z" fill="#0f172a" stroke="#60a5fa" stroke-width="1"/>
+
+    <!-- Left Wall (Glass Curtain) -->
+    <path d="M280 370 L390 425 L390 315 L280 260 Z" fill="url(#glassWallLeft)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.5"/>
+    
+    <!-- Right Wall (Master Suite Facing East) -->
+    <path d="M390 425 L590 325 L590 215 L390 315 Z" fill="url(#glassWallRight)" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.4"/>
+
+    <!-- Interior Luxury Illumination -->
+    <path d="M300 365 L375 328 L375 285 L300 322 Z" fill="url(#interiorWarmth)" opacity="0.45"/>
+    <path d="M410 320 L570 240 L570 225 L410 305 Z" fill="url(#interiorWarmth)" opacity="0.3"/>
+
+    <!-- High-tech Window Mullions -->
+    <path d="M335 342 L335 397" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7"/>
+    <path d="M455 282 L455 392" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.7"/>
+    <path d="M525 247 L525 357" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.7"/>
+
+    <!-- Glass Balcony / Railing -->
+    <path d="M260 380 L370 435 L420 410" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.8" fill="none" filter="url(#glowCyan)"/>
+    <path d="M260 380 L260 365 M370 435 L370 420 M420 410 L420 395" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <!-- Roof Deck / Solar Canopy -->
+    <!-- Roof Top Face -->
+    <path d="M270 255 L470 155 L580 210 L380 310 Z" fill="#1e293b" stroke="#2563eb" stroke-width="2"/>
+    <!-- Solar Glass Grid on Roof -->
+    <g opacity="0.5" stroke="#38bdf8" stroke-width="1.2">
+      <path d="M320 230 L520 130"/>
+      <path d="M370 205 L570 105"/>
+      <path d="M350 270 L450 170"/>
+      <path d="M420 240 L520 140"/>
+    </g>
+
+    <!-- Glowing Roof Crest Line -->
+    <path d="M270 255 L380 310 L580 210" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9" fill="none" filter="url(#glowCyan)"/>
+  </g>
+
+  <!-- PENTHOUSE SKYLIGHT & ANTENNA -->
+  <g id="skylight">
+    <path d="M440 180 L490 155 L530 175 L480 200 Z" fill="#38bdf8" fill-opacity="0.5" stroke="#38bdf8" stroke-width="1.5"/>
+    <!-- AI Sensor Mast / Antenna -->
+    <line x1="480" y1="170" x2="480" y2="100" stroke="#2563eb" stroke-width="2" filter="url(#softGlow)"/>
+    <circle cx="480" cy="98" r="4" fill="#38bdf8" filter="url(#glowCyan)"/>
+    <!-- Radiating Signal Waves -->
+    <path d="M470 90 A15 15 0 0 1 490 90" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <path d="M462 82 A25 25 0 0 1 498 82" stroke="#3b82f6" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- FLOATING DATA NODES & HOLOGRAPHIC BADGES (Clean Light Edition) -->
+  <!-- Badge 1: Neural Valuation (Top Left) -->
+  <g transform="translate(110, 220)">
+    <rect width="170" height="48" rx="12" fill="#ffffff" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="8" fill="#38bdf8" fill-opacity="0.15"/>
+    <circle cx="24" cy="24" r="4" fill="#0284c7"/>
+    <text x="44" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">AI VALUATION</text>
+    <text x="44" y="36" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Real-Time ML</text>
+  </g>
+
+  <!-- Badge 2: Model Accuracy (Top Right) -->
+  <g transform="translate(540, 160)">
+    <rect width="160" height="48" rx="12" fill="#ffffff" fill-opacity="0.95" stroke="#2563eb" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="8" fill="#2563eb" fill-opacity="0.15"/>
+    <circle cx="24" cy="24" r="4" fill="#2563eb"/>
+    <text x="44" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">MODEL ACCURACY</text>
+    <text x="44" y="36" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">98.7% Precision</text>
+  </g>
+
+  <!-- Badge 3: Smart Comps (Bottom Right) -->
+  <g transform="translate(520, 480)">
+    <rect width="180" height="48" rx="12" fill="#ffffff" fill-opacity="0.95" stroke="#059669" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="8" fill="#059669" fill-opacity="0.15"/>
+    <circle cx="24" cy="24" r="4" fill="#059669"/>
+    <text x="44" y="20" fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">MARKET TRENDS</text>
+    <text x="44" y="36" fill="#0f172a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Active Market Comps</text>
+  </g>
+
+  <!-- Connecting Holographic Beams -->
+  <path d="M280 244 L340 280" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+  <path d="M540 184 L480 170" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+  <path d="M520 504 L450 490" stroke="#059669" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+
+  <!-- Ambient Sparkling Dust -->
+  <circle cx="290" cy="180" r="2" fill="#38bdf8" opacity="0.6"/>
+  <circle cx="510" cy="300" r="2.5" fill="#2563eb" opacity="0.7" filter="url(#glowCyan)"/>
+  <circle cx="230" cy="360" r="1.5" fill="#38bdf8" opacity="0.7"/>
+  <circle cx="430" cy="580" r="2" fill="#2563eb" opacity="0.7"/>
+  <circle cx="610" cy="400" r="2" fill="#0284c7" opacity="0.6"/>
+  <circle cx="340" cy="120" r="2.5" fill="#2563eb" opacity="0.6"/>
+</svg>

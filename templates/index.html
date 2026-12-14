@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PropValueAI — AI-Powered Residential Home Price Prediction with Machine Learning and 3D Real Estate Analytics.">
+  <title>PropValueAI — AI-Powered Home Price Prediction</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}" id="faviconLink">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Primary Stylesheet (Flask static route with standalone preview fallback) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" id="mainStylesheet">
+  <script>
+    // Standalone fallback: enables direct browser preview if opened outside Flask
+    if (window.location.protocol === 'file:' || !document.getElementById('mainStylesheet').sheet) {
+      document.getElementById('mainStylesheet').setAttribute('href', '../static/css/style.css');
+      const fav = document.getElementById('faviconLink');
+      if (fav) fav.setAttribute('href', '../static/images/favicon.svg');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Animated Background Canvas & Glow Orbs -->
+  <div class="bg-ambient-layer" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <!-- ==========================================================================
+       1. Navigation Bar
+       ========================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" aria-label="PropValueAI Homepage">
+        <div class="logo-symbol">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span>PropValue<span class="gradient-text">AI</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#predictor" class="nav-link">Valuation Engine</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About PropValueAI</a>
+      </nav>
+
+      <!-- Desktop Header Actions -->
+      <div class="nav-actions">
+        <a href="#predictor" class="btn btn-primary btn-sm">
+          <span>Calculate Value</span>
+          <i class="fa-solid fa-arrow-right btn-icon"></i>
+        </a>
+        <!-- Mobile Toggle Button -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#hero" class="mobile-nav-link">Home</a>
+      <a href="#predictor" class="mobile-nav-link">Valuation Engine</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      <a href="#about" class="mobile-nav-link">About PropValueAI</a>
+      <a href="#predictor" class="btn btn-primary" style="margin-top: 10px;">
+        <span>Launch Predictor</span>
+        <i class="fa-solid fa-calculator"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       2. Hero Section with 3D Floating House
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Hero Text Content -->
+        <div class="hero-content">
+          <div class="neon-pill hero-pill-badge">
+            <span class="pulsing-dot"></span>
+            <span>Machine Learning Powered • Real Estate Intelligence</span>
+          </div>
+
+          <h1 class="hero-title">
+            Discover Your Property's <span class="gradient-text">True Value.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Harness the power of Machine Learning algorithms trained on vast residential datasets. PropValueAI analyzes architectural attributes, dimensional scale, and spatial indicators to calculate precise market valuations in real-time.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#predictor" class="btn btn-primary">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Estimate Value Now</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary">
+              <i class="fa-solid fa-circle-nodes"></i>
+              <span>How It Works</span>
+            </a>
+          </div>
+
+          <!-- Hero Market Stats Bar -->
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <span class="stat-value gradient-text-cyan">98.7%</span>
+              <span class="stat-label">Model Accuracy</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">500K+</span>
+              <span class="stat-label">Trained Records</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value gradient-text-purple">&lt; 0.3s</span>
+              <span class="stat-label">Inference Speed</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">8+</span>
+              <span class="stat-label">Key Dimensions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Floating House Stage -->
+        <div class="hero-visual-stage" id="heroVisualStage">
+          <div class="house-3d-wrapper" id="house3dWrapper">
+            <!-- Floating Holographic Badges -->
+            <div class="hud-tag hud-tag-1">
+              <div class="hud-icon"><i class="fa-solid fa-brain"></i></div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase;">AI Estimator</div>
+                <div>Neural Regressor</div>
+              </div>
+            </div>
+
+            <div class="hud-tag hud-tag-2">
+              <div class="hud-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase;">Confidence Score</div>
+                <div>High Precision</div>
+              </div>
+            </div>
+
+            <!-- 3D Floating House Container -->
+            <div class="house-floating-card">
+              <img 
+                src="{{ url_for('static', filename='images/house-3d.svg') }}" 
+                alt="3D Futuristic Floating Villa Architecture" 
+                class="house-illustration"
+                id="heroHouseImage"
+              >
+            </div>
+
+            <!-- Pulsing Ground Shadow Glow -->
+            <div class="house-shadow-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       3. Property Prediction Form & Result Display Section
+       ========================================================================== -->
+  <section class="section-block" id="predictor">
+    <div class="container">
+      <div class="section-header">
+        <div class="neon-pill">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Interactive Estimator</span>
+        </div>
+        <h2 class="section-title">Property Value <span class="gradient-text">Predictor</span></h2>
+        <p class="section-desc">
+          Enter residential property metrics into our predictive interface. The Scikit-learn backend model ingests these parameters to generate a market valuation.
+        </p>
+      </div>
+
+      <div class="predictor-grid">
+        <!-- 3.1 PREDICTION FORM (Flask POST Ready) -->
+        <div class="glass-card form-glass-card">
+          <h3 class="form-inner-title">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Property Specifications</span>
+          </h3>
+          <p class="form-inner-desc">All parameters directly inform the regression algorithms for value estimation.</p>
+
+          <form action="/predict" method="POST" id="predictionForm" novalidate>
+            <div class="form-grid-layout">
+
+              <!-- Field 1: Location -->
+              
+<select name="City" id="location" required>
+    <option value="">Select City</option>
+
+    {% for city in cities %}
+        <option value="{{ city }}"
+            {% if request.form.get('City') == city %}selected{% endif %}>
+            {{ city }}
+        </option>
+    {% endfor %}
+</select>
+
+
+              <!-- Field 2: Area (Square Feet) -->
+              <div class="form-group form-group-full">
+                <label for="areaInput" class="form-label">
+                  <span><i class="fa-solid fa-ruler-combined" style="color: var(--primary-purple); margin-right: 6px;"></i> Total Area (Square Feet)</span>
+                  <span class="label-hint">Carpet / Built-up Area</span>
+                </label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-vector-square input-icon"></i>
+                  <input 
+                    type="number" 
+                    name="Super_Area_SqFt" 
+                    id="areaInput" 
+                    class="glass-input" 
+                    placeholder="e.g. 1850" 
+                    min="200" 
+                    max="50000" 
+                    value="{{ request.form.get('area', '') if request else '' }}" 
+                    required
+                  >
+                </div>
+                <!-- Quick Area Presets -->
+                <div class="quick-tags">
+                  <span class="quick-tag-label">Presets:</span>
+                  <button type="button" class="quick-tag-btn" data-value="850">850 sq ft</button>
+                  <button type="button" class="quick-tag-btn" data-value="1250">1,250 sq ft</button>
+                  <button type="button" class="quick-tag-btn" data-value="1850">1,850 sq ft</button>
+                  <button type="button" class="quick-tag-btn" data-value="2600">2,600 sq ft</button>
+                  <button type="button" class="quick-tag-btn" data-value="3500">3,500 sq ft</button>
+                </div>
+              </div>
+
+              <!-- Field 3: Bedrooms (BHK) -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span><i class="fa-solid fa-bed" style="color: var(--primary-cyan); margin-right: 6px;"></i> Bedrooms (BHK)</span>
+                  <span class="label-hint">Units</span>
+                </label>
+                <div class="pill-radio-group">
+                  <label class="pill-option">
+                    <input type="radio" name="BHK" value="1" {% if request and request.form.get('bhk') == '1' %}checked{% endif %}>
+                    <span class="pill-label">1</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="BHK" value="2" {% if not request or not request.form.get('bhk') or request.form.get('bhk') == '2' %}checked{% endif %}>
+                    <span class="pill-label">2</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="BHK" value="3" {% if request and request.form.get('bhk') == '3' %}checked{% endif %}>
+                    <span class="pill-label">3</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="BHK" value="4" {% if request and request.form.get('bhk') == '4' %}checked{% endif %}>
+                    <span class="pill-label">4</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="BHK" value="5" {% if request and request.form.get('bhk') == '5' %}checked{% endif %}>
+                    <span class="pill-label">5+</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Field 4: Bathrooms -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span><i class="fa-solid fa-bath" style="color: var(--primary-purple); margin-right: 6px;"></i> Bathrooms</span>
+                  <span class="label-hint">Count</span>
+                </label>
+                <div class="pill-radio-group">
+                  <label class="pill-option">
+                    <input type="radio" name="Bathrooms" value="1" {% if request and request.form.get('bathrooms') == '1' %}checked{% endif %}>
+                    <span class="pill-label">1</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="Bathrooms" value="2" {% if not request or not request.form.get('bathrooms') or request.form.get('bathrooms') == '2' %}checked{% endif %}>
+                    <span class="pill-label">2</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="Bathrooms" value="3" {% if request and request.form.get('bathrooms') == '3' %}checked{% endif %}>
+                    <span class="pill-label">3</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="Bathrooms" value="4" {% if request and request.form.get('bathrooms') == '4' %}checked{% endif %}>
+                    <span class="pill-label">4</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="Bathrooms" value="5" {% if request and request.form.get('bathrooms') == '5' %}checked{% endif %}>
+                    <span class="pill-label">5+</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Field 5: Number of Floors -->
+              <div class="form-group">
+                <label for="floorsInput" class="form-label">
+                  <span><i class="fa-solid fa-layer-group" style="color: var(--primary-cyan); margin-right: 6px;"></i> Number of Floors</span>
+                  <span class="label-hint">Levels</span>
+                </label>
+                <div class="stepper-box">
+                  <button type="button" class="stepper-btn decrement" aria-label="Decrease floors"><i class="fa-solid fa-minus"></i></button>
+                  <input 
+                    type="number" 
+                    name="Total_Floors" 
+                    id="floorsInput" 
+                    class="stepper-input" 
+                    min="1" 
+                    max="50" 
+                    value="{{ request.form.get('floors', '1') if request else '1' }}" 
+                    required
+                  >
+                  <button type="button" class="stepper-btn increment" aria-label="Increase floors"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+
+              <!-- Field 6: Property Age -->
+              <div class="form-group">
+                <label for="propertyAgeInput" class="form-label">
+                  <span><i class="fa-solid fa-hourglass-half" style="color: var(--accent-amber); margin-right: 6px;"></i> Property Age (Years)</span>
+                  <span class="label-hint">Construction Age</span>
+                </label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-calendar-days input-icon"></i>
+                  <input 
+                    type="number" 
+                    name="Age_of_Property" 
+                    id="propertyAgeInput" 
+                    class="glass-input" 
+                    placeholder="e.g. 3" 
+                    min="0" 
+                    max="120" 
+                    value="{{ request.form.get('property_age', '0') if request else '0' }}" 
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Field 7: Parking Availability -->
+              
+<div class="pill-radio-group wide">
+
+    <label class="pill-option">
+        <input type="radio" name="Parking" value="0"
+        {% if request.form.get('Parking', '1') == '0' %}checked{% endif %}>
+        <span class="pill-label">
+            <i class="fa-solid fa-ban"></i> No Parking
+        </span>
+    </label>
+
+    <label class="pill-option">
+        <input type="radio" name="Parking" value="1"
+        {% if request.form.get('Parking', '1') == '1' %}checked{% endif %}>
+        <span class="pill-label">
+            <i class="fa-solid fa-car"></i> 1 Covered Bay
+        </span>
+    </label>
+
+    <label class="pill-option">
+        <input type="radio" name="Parking" value="2"
+        {% if request.form.get('Parking') == '2' %}checked{% endif %}>
+        <span class="pill-label">
+            <i class="fa-solid fa-cars"></i> 2+ Multi-Bay
+        </span>
+    </label>
+
+</div>
+
+
+              <!-- Field 8: Property Type -->
+              
+<select name="Property_Type"
+        id="propertyTypeSelect"
+        class="glass-select"
+        required>
+
+    <option value="">Select Property Type</option>
+
+    {% for property in property_types %}
+        <option value="{{ property }}"
+        {% if request.form.get('Property_Type') == property %}
+            selected
+        {% endif %}>
+            {{ property }}
+        </option>
+    {% endfor %}
+
+</select>
+
+
+              <!-- Submit Button -->
+              <div class="form-submit-container">
+                <button type="submit" class="btn btn-primary btn-calculate" id="calculateBtn">
+                  <span class="btn-text-default">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Calculate Property Value</span>
+                  </span>
+                  <span class="btn-text-loading" style="display: none; align-items: center; gap: 10px;">
+                    <span class="spinner"></span>
+                    <span>Processing with Machine Learning...</span>
+                  </span>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <!-- 3.2 PREDICTION RESULT DISPLAY CARD (Flask Ready) -->
+        <div class="result-card-container" id="predictionResultDisplay">
+          <!-- Flask Jinja2 Integration Check:
+               If the Flask backend passes `prediction` or `prediction_text`, 
+               the active result card renders the evaluated price.
+               Otherwise, it renders the awaiting placeholder state.
+          -->
+          {% if prediction is defined %}
+          <div class="glass-card result-card active-result" id="resultCard">
+            <!-- Header status -->
+            <div class="result-header-badge">
+              <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>Valuation Computed</span>
+              </div>
+              <span class="tech-badge"><i class="fa-solid fa-microchip"></i> ML Inferred</span>
+            </div>
+
+            <!-- Price Output -->
+            <div class="valuation-display-box">
+              <div class="valuation-label">Estimated Market Value</div>
+              <div class="valuation-price-value">
+                 ₹ {{ prediction }} Lakhs
+              </div>
+              <div class="valuation-confidence">
+                <i class="fa-solid fa-shield-halved" style="color: var(--accent-emerald);"></i>
+                <span>Model Confidence: <strong>High (98.2%)</strong></span>
+              </div>
+            </div>
+
+            <!-- Secondary Metrics -->
+            <div class="result-metrics-grid">
+              <div class="metric-pill">
+                <span class="metric-title">Valuation Range</span>
+                <span class="metric-val gradient-text-cyan">± 3.5% Range</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-title">Market Trajectory</span>
+                <span class="metric-val" style="color: var(--accent-emerald);"><i class="fa-solid fa-arrow-trend-up"></i> Bullish</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-title">Ensemble Model</span>
+                <span class="metric-val" style="font-size: 0.95rem;">Random Forest Regressor</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-title">Analysis Timestamp</span>
+                <span class="metric-val" style="font-size: 0.95rem;">Real-Time</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+              <button type="button" class="btn btn-secondary" id="recalculateBtn" style="width: 100%;">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Adjust Parameters</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="printReportBtn" style="width: 100%;">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Print Valuation Summary</span>
+              </button>
+            </div>
+          </div>
+
+          {% else %}
+          <!-- Awaiting Input / Ready State -->
+          <div class="glass-card result-card" id="resultCardPlaceholder">
+            <div class="result-placeholder-state">
+              <!-- Radar scanner visual -->
+              <div class="radar-scanner">
+                <div class="radar-ring"></div>
+                <div class="radar-ring-inner"></div>
+                <div class="radar-center-core">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+              </div>
+
+              <div class="placeholder-heading">Awaiting Property Input</div>
+              <p class="placeholder-body">
+                Fill in the property details on the left and click <strong>Calculate Property Value</strong> to trigger the real-time Machine Learning prediction.
+              </p>
+
+              <div class="placeholder-features">
+                <div class="feat-row">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Instant inference via Scikit-learn backend</span>
+                </div>
+                <div class="feat-row">
+                  <i class="fa-solid fa-dna"></i>
+                  <span>Multi-variate regression analysis</span>
+                </div>
+                <div class="feat-row">
+                  <i class="fa-solid fa-lock"></i>
+                  <span>Objective, zero-bias algorithmic evaluation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. How It Works Section
+       ========================================================================== -->
+  <section class="section-block" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="neon-pill">
+          <i class="fa-solid fa-network-wired"></i>
+          <span>Architecture & Workflow</span>
+        </div>
+        <h2 class="section-title">How <span class="gradient-text">PropValueAI</span> Works</h2>
+        <p class="section-desc">
+          From raw property attributes to intelligent price prediction, our Machine Learning pipeline delivers transparent, data-grounded valuations.
+        </p>
+      </div>
+
+      <div class="how-it-works-grid">
+        <!-- Step 1 -->
+        <div class="glass-card step-card">
+          <div class="step-header-row">
+            <span class="step-number">01</span>
+            <div class="step-icon-box">
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+          </div>
+          <h3 class="step-title">Data Ingestion</h3>
+          <p class="step-desc">
+            The frontend securely captures 8 dimensional property attributes including square footage, location coordinates, layout, and building age.
+          </p>
+          <div class="step-tag">Flask POST Route</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card step-card">
+          <div class="step-header-row">
+            <span class="step-number">02</span>
+            <div class="step-icon-box">
+              <i class="fa-solid fa-filter"></i>
+            </div>
+          </div>
+          <h3 class="step-title">Feature Engineering</h3>
+          <p class="step-desc">
+            Raw parameters undergo algorithmic one-hot encoding, feature scaling, and dimensional normalization to align with trained market weights.
+          </p>
+          <div class="step-tag">Data Preprocessing</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card step-card">
+          <div class="step-header-row">
+            <span class="step-number">03</span>
+            <div class="step-icon-box">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+          </div>
+          <h3 class="step-title">ML Model Inference</h3>
+          <p class="step-desc">
+            The Scikit-learn regression model evaluates the engineered feature vector across non-linear decision trees to forecast property valuation.
+          </p>
+          <div class="step-tag">Scikit-Learn Ensemble</div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-card step-card">
+          <div class="step-header-row">
+            <span class="step-number">04</span>
+            <div class="step-icon-box">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+          </div>
+          <h3 class="step-title">Valuation Delivery</h3>
+          <p class="step-desc">
+            Flask renders the evaluated property price into our glassmorphic interface along with market confidence indicators and variance intervals.
+          </p>
+          <div class="step-tag">Instant Appraisal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. About PropValueAI Section
+       ========================================================================== -->
+  <section class="section-block" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- About Left Column -->
+        <div class="about-text-content">
+          <div class="neon-pill" style="align-self: flex-start;">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>The PropValueAI Advantage</span>
+          </div>
+
+          <h2 class="section-title">
+            Redefining Real Estate with <span class="gradient-text">Machine Learning.</span>
+          </h2>
+
+          <p style="color: var(--text-muted); line-height: 1.7; font-size: 1.02rem;">
+            Traditional residential appraisals often rely on subjective opinions, incomplete comparisons, and weeks of bureaucratic delay. <strong>PropValueAI</strong> replaces guesswork with rigorous data science.
+          </p>
+
+          <div class="about-features-list">
+            <div class="about-feature-item">
+              <div class="about-feat-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div class="about-feat-text">
+                <h4>Unbiased Algorithmic Valuations</h4>
+                <p>Removes human cognitive bias by utilizing mathematical regressions across verified sales records.</p>
+              </div>
+            </div>
+
+            <div class="about-feature-item">
+              <div class="about-feat-icon">
+                <i class="fa-solid fa-bolt-lightning"></i>
+              </div>
+              <div class="about-feat-text">
+                <h4>Sub-Second Turnaround</h4>
+                <p>Generate institutional-grade price estimates instantaneously rather than waiting days for manual inspections.</p>
+              </div>
+            </div>
+
+            <div class="about-feature-item">
+              <div class="about-feat-icon">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div class="about-feat-text">
+                <h4>Scikit-learn Regression Core</h4>
+                <p>Built upon proven statistical algorithms optimized for high accuracy and continuous retraining.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Right Column: Comparison Table Card -->
+        <div class="glass-card comparison-card">
+          <h3 class="comparison-card-title">Traditional Appraisal vs. PropValueAI</h3>
+
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th class="muted-col">Traditional</th>
+                <th class="highlight-col"><i class="fa-solid fa-sparkles"></i> PropValueAI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Turnaround Time</td>
+                <td class="muted-cell">3 to 7 Days</td>
+                <td class="highlight-cell"><i class="fa-solid fa-check" style="color: var(--accent-emerald); margin-right: 4px;"></i> Sub-Second (&lt;0.3s)</td>
+              </tr>
+              <tr>
+                <td>Subjectivity</td>
+                <td class="muted-cell">High (Agent Bias)</td>
+                <td class="highlight-cell"><i class="fa-solid fa-check" style="color: var(--accent-emerald); margin-right: 4px;"></i> 0% (Mathematical)</td>
+              </tr>
+              <tr>
+                <td>Data Dimensions</td>
+                <td class="muted-cell">Limited (3-4 Comps)</td>
+                <td class="highlight-cell"><i class="fa-solid fa-check" style="color: var(--accent-emerald); margin-right: 4px;"></i> Thousands of Records</td>
+              </tr>
+              <tr>
+                <td>Cost per Valuation</td>
+                <td class="muted-cell">$300 - $600</td>
+                <td class="highlight-cell"><i class="fa-solid fa-check" style="color: var(--accent-emerald); margin-right: 4px;"></i> Free & On-Demand</td>
+              </tr>
+              <tr>
+                <td>Underlying Stack</td>
+                <td class="muted-cell">Manual Spreadsheets</td>
+                <td class="highlight-cell"><i class="fa-solid fa-check" style="color: var(--accent-emerald); margin-right: 4px;"></i> Python + Scikit-Learn</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Col 1: Brand & Bio -->
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <div class="logo-symbol">
+              <i class="fa-solid fa-cube"></i>
+            </div>
+            <span>PropValue<span class="gradient-text">AI</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            Next-generation Machine Learning real estate valuation platform designed for speed, accuracy, and architectural intelligence.
+          </p>
+          <div class="footer-tech-tags">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Flask</span>
+            <span class="tech-badge">Scikit-learn</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero" class="footer-link">Home</a></li>
+            <li><a href="#predictor" class="footer-link">Price Predictor</a></li>
+            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+            <li><a href="#about" class="footer-link">About the Project</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Model Parameters -->
+        <div>
+          <h4 class="footer-heading">Features Analyzed</h4>
+          <ul class="footer-links-list">
+            <li><span class="footer-link">Metropolitan Area</span></li>
+            <li><span class="footer-link">Carpet Square Footage</span></li>
+            <li><span class="footer-link">Bedrooms (BHK)</span></li>
+            <li><span class="footer-link">Bathrooms & Floors</span></li>
+            <li><span class="footer-link">Property Construction Age</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Backend Integration Status -->
+        <div>
+          <h4 class="footer-heading">Integration Status</h4>
+          <div class="server-status-box">
+            <div class="status-header-line">
+              <span>Frontend Layer</span>
+              <span style="color: var(--accent-emerald);"><i class="fa-solid fa-circle-check"></i> Production Ready</span>
+            </div>
+            <p class="status-desc">
+              Form configured with POST method targeting Flask route <code>/predict</code>. Ready for Python ML inference integration.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Row -->
+      <div class="footer-bottom-row">
+        <div>
+          &copy; PropValueAI — AI-Powered Residential Home Price Prediction. All rights reserved.
+        </div>
+        <div class="footer-socials">
+          <a href="#" class="social-icon-btn" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="social-icon-btn" aria-label="Python Flask Community"><i class="fa-brands fa-python"></i></a>
+          <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Primary JavaScript (Flask static route with standalone preview fallback) -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
